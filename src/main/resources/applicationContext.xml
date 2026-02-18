@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="emailNotification" class="org.lecture.spring.beans.EmailNotificationService"/>
+    <bean id="creditCardPayment" class="org.lecture.spring.beans.CreditCardPaymentService"/>
+
+    <bean id="orderService" class="org.lecture.spring.beans.OrderService">
+        <constructor-arg ref="creditCardPayment"/>
+        <constructor-arg ref="emailNotification"/>
+    </bean>
+
+    <bean id="reportService" class="org.lecture.spring.beans.ReportService">
+        <property name="notificationService" ref="emailNotification"/>
+        <property name="reportTitle" value="Monthly Sales Report"/>
+        <property name="maxRows" value="500"/>
+    </bean>
+
+</beans>

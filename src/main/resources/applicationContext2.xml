@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Implementaciones -->
+    <bean id="courseRepository"
+          class="org.practice.spring.beans.DatabaseCourseRepository"/>
+
+    <bean id="notificationService"
+          class="org.practice.spring.beans.EmailNotificationService"/>
+
+
+    <!-- Constructor Injection -->
+    <bean id="courseService"
+          class="org.practice.spring.beans.CourseService">
+
+        <constructor-arg ref="courseRepository"/>
+        <constructor-arg ref="notificationService"/>
+
+    </bean>
+
+
+    <!-- Setter Injection -->
+    <bean id="statisticsService"
+          class="org.practice.spring.beans.StatisticsService">
+
+        <property name="notificationService" ref="notificationService"/>
+        <property name="reportName" value="Report One"/>
+        <property name="maxCourses" value="55"/>
+
+    </bean>
+
+</beans>
